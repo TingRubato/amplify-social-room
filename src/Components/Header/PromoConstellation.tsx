@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: depends on gsap; depends on the prefers-reduced-motion media query
+ * [OUTPUT]: exports the PromoConstellation component
+ * [POS]: the rotating offers inside components/Header. Header.tsx is its only caller. It stays hidden until its script runs, because GSAP sets the start state.
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import "./PromoConstellation.css";
@@ -55,7 +61,7 @@ const OFFERS: Offer[] = [
 const LINES: [number, number][] = [[0, 1], [1, 2], [2, 0]];
 const SEQUENCE = [0, 1, 0, 2]; // free is the hook: it comes back between every other offer
 const DWELL = [7, 7, 7, 5]; // seconds per SEQUENCE step
-const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REDUCE = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function buildMorse(target: Element) {
   const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.2 });
@@ -71,6 +77,7 @@ function buildMorse(target: Element) {
 const PromoConstellation: React.FC = () => {
   const rootRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const [ready, setReady] = useState(false); // false in prerendered HTML and in the first browser render
   const [active, setActive] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const prevRef = useRef(0);
@@ -140,6 +147,7 @@ const PromoConstellation: React.FC = () => {
           1.4
         );
     }, root);
+    setReady(true);
     return () => {
       callRef.current?.kill();
       ctx.revert();
@@ -204,6 +212,7 @@ const PromoConstellation: React.FC = () => {
     <aside
       ref={rootRef}
       className="promo"
+      style={ready ? undefined : { visibility: "hidden" }}
       aria-label="Featured offers"
       onMouseEnter={() => { hoverRef.current = true; callRef.current?.kill(); }}
       onMouseLeave={() => { hoverRef.current = false; arm(); }}
@@ -246,7 +255,7 @@ const PromoConstellation: React.FC = () => {
             </button>
           ))}
         </div>
-        {!REDUCE && (
+        {!(ready && REDUCE) && (
           <button
             type="button"
             className="promo__pause"
