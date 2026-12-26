@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: depends on PromoConstellation from ./PromoConstellation; depends on the book cover image
+ * [OUTPUT]: exports the Header component
+ * [POS]: the first section of Pages/Home. It draws the starfield canvases. Its Learn button opens the sales page.
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 import React, { useEffect } from "react";
 import "./Header.css";
 import bookCover from "../../assets/Images/book-cover.png";
@@ -423,7 +429,7 @@ const Header: React.FC = () => {
               <h3>A complete and easy-to-use guide from Evonne Weinhaus</h3>
               <div className="buttons">
                 <a href="#about">About</a>
-                <a href="https://course.evonneweinhaus.com" className="cta">
+                <a href="https://stopstruggling.evonneweinhaus.com/" className="cta">
                   Learn
                 </a>
               </div>

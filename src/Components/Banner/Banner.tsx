@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: depends on gsap and CustomEase; depends on the front and back book cover images
+ * [OUTPUT]: exports the Banner component
+ * [POS]: the "Featured in" section of Pages/Home. Its button opens the free lesson.
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 import { useEffect } from "react";
 import { gsap } from "gsap";
 import CustomEase from "gsap/CustomEase";
@@ -192,7 +198,7 @@ const Banner = () => {
           </div>
         </div>
         <div className="bottom-center">
-          <a>Get a Free Sample</a>
+          <a href="https://stopstruggling.evonneweinhaus.com/free-preview.html">Get a Free Sample</a>
         </div>
       </div>
     </section>
