@@ -5,9 +5,9 @@ stack: React 18.3 + React Router 7.5 + Vite 5.2 + TypeScript 5 + GSAP 3 + AWS Am
 
 directory:
   src/: browser app and build-time renderer (3 subdirectories: Components/, Pages/, assets/)
-  scripts/: build steps that run after Vite. prerender.mjs writes the final HTML files.
+  scripts/: build steps that run after Vite. prerender.mjs writes the final HTML files and sitemap.xml. seo.mjs holds each route's title, description, canonical and structured data.
   amplify/: Amplify Gen 2 backend (2 subdirectories: auth/, data/)
-  public/: files copied unchanged to the site root
+  public/: files copied to the site root, including robots.txt
   docs/: performance notes
 
 config:
